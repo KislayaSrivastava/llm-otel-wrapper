@@ -1,5 +1,10 @@
 # llm-otel-wrapper
 
+![CI](https://github.com/KislayaSrivastava/llm-otel-wrapper/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-GenAI%20semconv-425CC7.svg)
+
 Drop-in OpenTelemetry instrumentation for LLM API calls. Wrap a client once; every call after that emits a span with latency, token usage, and estimated cost — visible in Jaeger (or any OTLP-compatible backend), no changes to call sites.
 
 ```python
@@ -8,6 +13,14 @@ client = instrument_bedrock_client(boto3.client("bedrock-runtime"))
 client.converse(modelId="us.amazon.nova-lite-v1:0", messages=[...])
 # ^ automatically traced -- latency, tokens, and estimated cost, no other code changes
 ```
+
+## Screenshot
+
+A real trace from a real Bedrock call, captured in Jaeger — not staged:
+
+![A Jaeger trace detail view showing a span named "chat us.amazon.nova-lite-v1:0" with tags including gen_ai.operation.name=chat, gen_ai.request.model=us.amazon.nova-lite-v1:0, gen_ai.system=aws.bedrock, gen_ai.usage.input_tokens=9, gen_ai.usage.output_tokens=55, llm_otel.estimated_cost_usd=0.00001374, and otel.status_code=OK](docs/screenshots/jaeger-trace-example.png)
+
+Every `gen_ai.*` attribute populated from the real API response, plus the custom `llm_otel.estimated_cost_usd` — $0.00001374, which checks out by hand: 9 input tokens × $0.06/1M + 55 output tokens × $0.24/1M.
 
 ## Why this exists
 

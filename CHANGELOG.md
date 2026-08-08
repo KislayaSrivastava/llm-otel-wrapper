@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- README screenshot: real Jaeger trace showing all `gen_ai.*` attributes and `llm_otel.estimated_cost_usd` populated from an actual Bedrock call
+
+### Fixed
+- `docker-compose.yml`: Jaeger image tag `1.62` was never a published version; corrected to `1.76.0`
+
 ## [0.1.0] - 2026-08-08
 
 ### Added
